@@ -1,0 +1,18 @@
+/* Homepage stable release spotlight; shared by every locale. */
+.kf-release-preview{box-sizing:border-box;width:100%;max-width:544px;margin:12px 0 18px;padding:12px 14px 14px;border:1px solid rgba(255,136,51,.45);border-radius:18px;background:linear-gradient(180deg,rgba(255,136,51,.10),rgba(255,136,51,.04) 40%,rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,136,51,.08),0 18px 40px rgba(0,0,0,.35);color:#fff;text-align:start;font-family:inherit}
+.kf-release-preview .kf-release-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.kf-release-preview .kf-release-kicker{font-size:11px;font-weight:800;line-height:1.35;letter-spacing:.16em;color:#ff8a32;text-transform:uppercase}
+.kf-release-preview .kf-release-pill{padding:5px 10px;border-radius:999px;background:rgba(255,136,51,.12);border:1px solid rgba(255,136,51,.34);font-size:11px;line-height:1.3;font-weight:700;color:#fff}
+.kf-release-preview .kf-release-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kf-release-preview .kf-release-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));text-decoration:none;color:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;overflow-wrap:anywhere}
+.kf-release-preview .kf-release-card-linux{background:linear-gradient(135deg,rgba(255,136,51,.12),rgba(255,255,255,.02))}
+.kf-release-preview .kf-release-card:hover{transform:translateY(-1px);border-color:rgba(255,136,51,.65);box-shadow:0 10px 20px rgba(0,0,0,.22)}
+.kf-release-preview .kf-release-card:focus-visible{outline:2px solid #ff8a32;outline-offset:3px}
+.kf-release-preview .kf-release-os{font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.04em;color:#ffd7bc;text-transform:uppercase}
+.kf-release-preview .kf-release-version{font-size:19px;line-height:1.2;font-weight:800;color:#fff}
+.kf-release-preview .kf-release-cta{font-size:12px;line-height:1.4;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px}
+[dir="rtl"] .kf-release-preview .kf-release-kicker,[dir="rtl"] .kf-release-preview .kf-release-os{letter-spacing:normal}
+[dir="rtl"] .kf-release-preview .kf-release-arrow{display:inline-block;transform:scaleX(-1)}
+@media(max-width:480px){.kf-release-preview{padding:10px;margin-bottom:16px}.kf-release-preview .kf-release-grid{gap:7px}.kf-release-preview .kf-release-card{padding:10px 9px}.kf-release-preview .kf-release-version{font-size:16px}.kf-release-preview .kf-release-kicker{letter-spacing:.08em}}
+@media(max-width:320px){.kf-release-preview .kf-release-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.kf-release-preview .kf-release-card{transition:none}.kf-release-preview .kf-release-card:hover{transform:none}}
