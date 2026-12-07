@@ -14,3 +14,6 @@ html[data-kolfat-page="home"] body .kf-appagg-badge:focus-visible{outline:3px so
 @media(max-width:640px){
  html[data-kolfat-page="home"] body .store-section.kf-home-downloads > .kf-appagg-badge{grid-column:1;min-height:35px}
 }
+
+/* Homepages now retain AppAgg as a standalone badge, without empty button slots. */
+html[data-kolfat-page="home"] body .store-section.kf-home-downloads > .kf-appagg-badge:only-child{grid-column:1;}
