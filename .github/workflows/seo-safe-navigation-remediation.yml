@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          persist-credentials: true
+          persist-credentials: false
       - name: Unit-test conservative fixer
         run: python3 -m unittest discover -s .github/scripts -p 'test_seo_safe_nav_fixes.py' -v
       - name: Repair known language menu mismatches
@@ -81,5 +81,6 @@ jobs:
           git switch -c "$branch"
           git add -u
           git commit -m 'fix(seo): repair equivalent-language menu links'
+          gh auth setup-git --hostname github.com
           git push origin HEAD:"$branch"
           gh pr create --base main --head "$branch" --title 'fix(seo): correct localized language switch links' --body 'Deterministic href-only change, fully path-scoped. Unit tests and broken-link audit passed. Review CI checks before merging.'

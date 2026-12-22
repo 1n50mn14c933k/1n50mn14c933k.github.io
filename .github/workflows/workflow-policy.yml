@@ -37,7 +37,21 @@ jobs:
                   errors.append(f'{path}: workflow-wide write-all is forbidden')
               elif re.search(r'^  pull_request:', content, re.M) and re.search(r':\s*write(?:-all)?\b', permissions.group()):
                   errors.append(f'{path}: pull_request workflow must not grant workflow-wide write permissions')
-              for line_number,line in enumerate(content.splitlines(),1):
+              lines = content.splitlines()
+              for line_number,line in enumerate(lines,1):
+                  if re.match(r'^\s*persist-credentials:\s*(?:true|yes|on)\b', line, re.I):
+                      errors.append(f'{path}:{line_number}: checkout must not persist credentials')
+                  if re.match(r'^\s*(?:-\s*)?uses:\s*actions/checkout@', line):
+                      indent = len(line) - len(line.lstrip())
+                      if line.lstrip().startswith('- '):
+                          indent += 2
+                      step = []
+                      for following in lines[line_number:]:
+                          if following.strip() and len(following) - len(following.lstrip()) < indent:
+                              break
+                          step.append(following)
+                      if not any(re.match(r'^\s*persist-credentials:\s*false\s*(?:#.*)?$', x) for x in step):
+                          errors.append(f'{path}:{line_number}: checkout must explicitly disable credential persistence')
                   match=re.match(r'^\s*-?\s*uses:\s*([^\s#]+)',line)
                   if match:
                       action=match.group(1)
@@ -53,5 +67,5 @@ jobs:
                       errors.append(f'{path}:{line_number}: privileged/untrusted trigger requires explicit review')
           for error in errors: print('::error::'+error)
           if errors: sys.exit(1)
-          print('Workflow policy passed: external actions pinned and dangerous triggers absent.')
+          print('Workflow policy passed: pinned external actions, restricted triggers and non-persistent checkout credentials.')
           PY
