@@ -316,7 +316,8 @@ main{max-width:1250px}.heading h1{letter-spacing:-.05em}
         const tr=document.createElement("tr");
         addCell(tr,label[a.os],false);
         addCell(tr,a.name,true,a.tag);
-        addCell(tr,a.tag,false);
+        const macVersion=a.os==="macos"&&/^untagged-[0-9a-f]+$/i.test(a.tag)?/^MEDIA_KOLFAT_macOS_(\d+\.\d+\.\d+)_arm64\.dmg$/i.exec(a.name):null;
+        addCell(tr,macVersion?"v"+macVersion[1]+"-macos":a.tag,false);
         addCell(tr,fmt(a.count),false);
         tbody.appendChild(tr);
       }
