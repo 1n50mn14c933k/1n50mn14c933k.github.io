@@ -30,10 +30,15 @@ jobs:
 
           names = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf-8', 'replace').split('\0')
           secret_re = [
-              re.compile(r'-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----'),
+              re.compile(r'-----BEGIN (?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?PRIVATE KEY-----'),
               re.compile(r'gh' + r'(?:p|o|u|s|r)_[a-zA-Z0-9]{30,}'),
               re.compile(r'github_pat_' + r'[A-Za-z0-9_]{35,}'),
-              re.compile(r'AKIA' + r'[0-9A-Z]{16}'),
+              re.compile(r'(?:AKIA|ASIA)' + r'[0-9A-Z]{16}'),
+              re.compile(r'AIza' + r'[0-9A-Za-z_-]{35}'),
+              re.compile(r'xox[baprs]-' + r'[A-Za-z0-9-]{15,}'),
+              re.compile(r'sk-(?:proj-)?' + r'[A-Za-z0-9_-]{32,}'),
+              re.compile(r'(?:npm_|glpat-|pypi-|sk_live_)' + r'[A-Za-z0-9_-]{20,}'),
+              re.compile(r'https?://[^/\s:@]+:[^/\s@]{6,}@'),
           ]
           bad_names = re.compile(r'^(?:\.env(?:\..+)?|id_(?:rsa|ed25519|ecdsa)|credentials\.(?:json|ya?ml)|secrets\.(?:json|ya?ml)|terraform\.tfstate(?:\.backup)?|.*\.(?:p12|pfx|pvk|ppk|kdbx))$', re.I)
           findings=[]
@@ -43,8 +48,16 @@ jobs:
               if any(bad_names.fullmatch(part) for part in p.parts):
                   findings.append((raw, 'sensitive filename'))
                   continue
-              if p.is_file() and p.stat().st_size <= 512_000 and p.suffix.lower() in {'.py','.js','.mjs','.cjs','.json','.yml','.yaml','.sh','.ps1','.xml','.html','.md','.txt','.toml','.ini','.config','.cs','.xaml','.axaml'}:
-                  content=p.read_text(encoding='utf-8', errors='replace')
+              if p.is_symlink():
+                  findings.append((raw, 'tracked symbolic link'))
+                  continue
+              if p.is_file() and p.stat().st_size <= 5_000_000:
+                  data=p.read_bytes()
+                  if b'\x00' in data: continue
+                  try:
+                      content=data.decode('utf-8')
+                  except UnicodeDecodeError:
+                      continue
                   # Do not flag the scanner's own illustrative detection patterns.
                   if raw == '.github/workflows/security-baseline.yml': continue
                   if any(rx.search(content) for rx in secret_re):

@@ -30,11 +30,22 @@ jobs:
           errors=[]
           for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
               content=path.read_text(encoding='utf-8')
+              permissions = re.search(r'^permissions:[^\n]*(?:\n  [^\n]+)*', content, re.M)
+              if not permissions:
+                  errors.append(f'{path}: explicitly declare workflow permissions')
+              elif re.search(r'^permissions:\s*write-all\b', permissions.group()):
+                  errors.append(f'{path}: workflow-wide write-all is forbidden')
+              elif re.search(r'^  pull_request:', content, re.M) and re.search(r':\s*write(?:-all)?\b', permissions.group()):
+                  errors.append(f'{path}: pull_request workflow must not grant workflow-wide write permissions')
               for line_number,line in enumerate(content.splitlines(),1):
                   match=re.match(r'^\s*-?\s*uses:\s*([^\s#]+)',line)
                   if match:
                       action=match.group(1)
-                      if action.startswith('./') or action.startswith('docker://'):
+                      if action.startswith('./'):
+                          continue
+                      if action.startswith('docker://'):
+                          if not re.search(r'@sha256:[a-fA-F0-9]{64}$', action):
+                              errors.append(f'{path}:{line_number}: container image must be pinned by digest')
                           continue
                       if not re.fullmatch(r'[^@\s]+@[a-fA-F0-9]{40}',action):
                           errors.append(f'{path}:{line_number}: unpinned action {action}')

@@ -6,8 +6,7 @@ on:
     - cron: '43 4 * * 0'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: seo-safe-navigation-remediation
@@ -15,11 +14,16 @@ concurrency:
 
 jobs:
   repair:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: true
       - name: Unit-test conservative fixer
         run: python3 -m unittest discover -s .github/scripts -p 'test_seo_safe_nav_fixes.py' -v
