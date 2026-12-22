@@ -152,7 +152,7 @@ main{max-width:1250px}.heading h1{letter-spacing:-.05em}
 
 <section aria-label="Package breakdown"><div class="section-head"><h2 class="section-title">Published package breakdown</h2><small class="note">All published releases, including beta packages</small></div><div class="table-wrap"><table><thead><tr><th>Platform</th><th>Release asset</th><th>Version</th><th>Downloads</th></tr></thead><tbody id="asset-rows"><tr><td colspan="4">Waiting for GitHub API response…</td></tr></tbody></table></div></section>
 <div class="information"><strong>What these numbers mean</strong><p>Only application packages are counted. SHA-256 files, signatures, documentation, and GitHub-generated source archives are excluded. Downloads of separate packages count separately. Deleted packages are preserved from their last verified count in the permanent GitHub asset ledger, then combined with current GitHub API counts without double counting.</p><p>Published-package counts and the permanent archived asset ledger are fetched on opening, every five minutes while visible, and on return. If either source is unavailable or invalid, lifetime totals display “Unavailable” rather than losing history or silently showing partial counts.</p></div>
-<footer>Source: <a href="https://github.com/1n50mn14c933k/MEDIA_KOLFAT/releases">Official MEDIA KOLFAT GitHub Releases</a> · <a href="https://github.com/1n50mn14c933k/MEDIA_KOLFAT/blob/main/assets/download-dashboard-history.json">Optional historical snapshots (not live)</a> · No user telemetry, login, or paid infrastructure.</footer>
+<footer>Source: <a href="https://github.com/1n50mn14c933k/MEDIA_KOLFAT/releases">Official MEDIA KOLFAT GitHub Releases</a> · <a href="https://github.com/1n50mn14c933k/MEDIA_KOLFAT/blob/automation/stats/assets/download-dashboard-history.json">Optional historical snapshots (not live)</a> · No user telemetry, login, or paid infrastructure.</footer>
 </main>
 <script>
 "use strict";
@@ -195,8 +195,8 @@ main{max-width:1250px}.heading h1{letter-spacing:-.05em}
   }
 
   // Standalone historical visualization. Never merge saved counts into live counters.
-  const historyUrl="https://raw.githubusercontent.com/"+ownerRepo+"/main/assets/download-dashboard-history.json";
-  const ledgerUrl="https://raw.githubusercontent.com/"+ownerRepo+"/main/assets/download-ledger.json";
+  const historyUrl="https://raw.githubusercontent.com/"+ownerRepo+"/refs/heads/automation/stats/assets/download-dashboard-history.json";
+  const ledgerUrl="https://raw.githubusercontent.com/"+ownerRepo+"/refs/heads/automation/stats/assets/download-ledger.json";
   const svgNS="http://www.w3.org/2000/svg";
   function svgEl(tag,attrs={},content){
     const n=document.createElementNS(svgNS,tag);
